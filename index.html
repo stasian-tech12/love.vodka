@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Водка - История и виды</title>
+  <style>
+    /* Общие стили */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ece9e6, #ffffff);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    /* Шапка сайта */
+    header {
+      text-align: center;
+      background: linear-gradient(90deg, #4b6cb7, #182848);
+      color: #fff;
+      padding: 30px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    /* Основной блок */
+    .content {
+      max-width: 900px;
+      margin: 30px auto;
+      background-color: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #222;
+      margin-top: 20px;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    /* Список видов */
+    #vodka-types {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    #vodka-types li {
+      background-color: #f7f7f7;
+      margin-bottom: 10px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+
+    #vodka-types li:hover {
+      background-color: #e2e2e2;
+    }
+
+    /* Ввод и кнопка */
+#new-vodka {
+  width: calc(100% - 130px);
+  padding: 12px;
+  font-size: 1em;
+  border-radius: 8px;
+  border: none;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#new-vodka:focus {
+  outline: none; 
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+}
+
+#add-vodka-btn {
+margin-left:-4px; /* чуть сдвинем кнопку к полю */
+padding:12px; 
+border:none; 
+border-radius:8px; 
+background:#4b6cb7; 
+color:#fff; 
+font-size:1em; 
+cursor:pointer; 
+transition:bg-color .3s ease;
+
+}
+
+#add-vodka-btn:hover {
+background:#3a54a5; 
+}
+
+/* Контейнер для новых видов */
+#vodka-list {
+margin-top:-10px; /* чуть подвинем список ближе к полю */
+}
+
+#vodka-list p {
+background-color:#fff; 
+margin-top:-10px; 
+padding :10 px ; 
+border-radius :8 px ; 
+box-shadow :inset-1-1-3-#ccc ; 
+margin-bottom :10 px ; 
+transition :transform .3s ease , box-shadow .3s ease ;
+cursor:pointer ;
+}
+
+#vodka-list p:hover{
+transform :translateY(-2 px) ;
+box-shadow :inset-1-1-5-#999 ;
+}
+
+/* Сообщение об ошибке */
+#error-message {
+color:red; 
+margin-top :10 px ; 
+font-weight:bold ;
+}
+
+/* Стиль для картинок */
+img {
+ max-width:100%;
+ height:auto;
+ display:block;
+ margin:auto;
+ border-radius:10px;
+ box-shadow:0 4px 8px rgba(0,0,0,0.2);
+ transition:.3s all ease-in-out
+}
+img:hover{
+ transform :scale(1.05)
+}
+
+/* Футер */
+footer {
+ text-align:center;
+ padding:20px;
+ background-color:#182848; /* совпадает с градиентом шапки */
+ color:#fff;
+ margin-top:auto; /* чтобы всегда был внизу страницы */
+ border-top-left-radius:10px;
+ border-top-right-radius:10px;
+
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Водка</h1>
+</header>
+
+<div class="content">
+<h2>Краткая история водки</h2>
+<!-- Используем более подходящие изображения -->
+<img src="https://images.unsplash.com/photo-1617115606444-cd9d7b9a7fbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Бутылка водки" />
+<p>Водка — это крепкий алкогольный напиток с богатой историей в России и Восточной Европе. Ее производство началось еще в XVI веке и с тех пор стала символом культуры региона.</p>
+<p><em>Шутка:</em> Почему водка не любит играть в прятки? Потому что ее всегда находят в холодильнике!</p>
+
+<h2>Основные виды водки</h2>
+<!-- Еще одна хорошая картинка -->
+<img src="https://images.unsplash.com/photo-1603052872785-cbdeedc9d6d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Разные виды водки" />
+<ul id="vodka-types">
+<li>Классическая водка</li>
+<li>Фруктовая водка</li>
+<li>Зеленая водка (с добавками)</li>
+</ul>
+
+<h2>Добавить новый вид водки</h2>
+
+<!-- Поле для ввода -->
+<input type="text" id="new-vodka" placeholder="Введите название вида" />
+
+<!-- Кнопка -->
+<button id="add-vodka-btn">Добавить вид</button>
+
+<!-- Списокх видов -->
+<div id="vodka-list"></div>
+
+<!-- Место для ошибок -->
+<div id="error-message"></div>
+
+<h2>Веселая шутка о водке</h2>
+<p style="text-align:center;font-style:italic;">Почему у бутылки водки всегда хорошее настроение? Потому что она знает все секреты!</p>
+
+</div>
+
+<!-- Футер -->
+<footer>
+<p>&copy; Водочная культура России &mdash; все права защищены.</p>
+</footer>
+
+<script>
+// Ждем полной загрузки DOM
+document.addEventListener('DOMContentLoaded', () => {
+
+const addBtn = document.getElementById('add-vodka-btn');
+const inputField = document.getElementById('new-vodka');
+const vodkaListContainer = document.getElementById('vodka-list');
+const errorMsg = document.getElementById('error-message');
+
+addBtn.addEventListener('click', () => {
+const newType = inputField.value.trim();
+errorMsg.textContent = '';
+
+if (newType === '') {
+errorMsg.textContent = 'Пожалуйста, введите название вида водки.';
+return; // Не добавляем пустую строку
+}
+
+// Создаем новый элемент
+const newP = document.createElement('p');
+newP.textContent = newType;
+
+// Можно добавить возможность удаления по клику
+newP.addEventListener('click', () => {
+ newP.remove();
+});
+
+// Добавляем в контейнер
+vodkaListContainer.appendChild(newP);
+
+// Очищаем поле
+inputField.value = '';
+});
+});
+</script>
+
+</body>
+</html> Богдан лох
